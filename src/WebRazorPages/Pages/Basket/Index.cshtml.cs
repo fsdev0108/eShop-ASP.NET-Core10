@@ -9,7 +9,6 @@ using Infrastructure.Identity;
 using System;
 using Microsoft.AspNetCore.Http;
 using System.Collections.Generic;
-using ApplicationCore.Entities.OrderAggregate;
 
 namespace Microsoft.eShopWeb.RazorPages.Pages.Basket
 {
@@ -19,23 +18,17 @@ namespace Microsoft.eShopWeb.RazorPages.Pages.Basket
         private const string _basketSessionKey = "basketId";
         private readonly IUriComposer _uriComposer;
         private readonly SignInManager<ApplicationUser> _signInManager;
-        private readonly IAppLogger<IndexModel> _logger;
-        private readonly IOrderService _orderService;
         private string _username = null;
         private readonly IBasketViewModelService _basketViewModelService;
 
         public IndexModel(IBasketService basketService,
             IBasketViewModelService basketViewModelService,
             IUriComposer uriComposer,
-            SignInManager<ApplicationUser> signInManager,
-            IAppLogger<IndexModel> logger,
-            IOrderService orderService)
+            SignInManager<ApplicationUser> signInManager)
         {
             _basketService = basketService;
             _uriComposer = uriComposer;
             _signInManager = signInManager;
-            _logger = logger;
-            _orderService = orderService;
             _basketViewModelService = basketViewModelService;
         }
 
@@ -67,19 +60,6 @@ namespace Microsoft.eShopWeb.RazorPages.Pages.Basket
             await _basketService.SetQuantities(BasketModel.Id, items);
 
             await SetBasketModelAsync();
-        }
-
-        public async Task<IActionResult> OnPostCheckout(Dictionary<string,int> items)
-        {
-            await SetBasketModelAsync();
-
-            await _basketService.SetQuantities(BasketModel.Id, items);
-
-            await _orderService.CreateOrderAsync(BasketModel.Id, new Address("123 Main St.", "Kent", "OH", "United States", "44240"));
-
-            await _basketService.DeleteBasketAsync(BasketModel.Id);
-
-            return RedirectToPage("/Basket/CheckoutComplete");
         }
 
         private async Task SetBasketModelAsync()
