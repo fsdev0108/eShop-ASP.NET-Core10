@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using System;
 using Microsoft.EntityFrameworkCore;
+using Infrastructure.Identity;
 
 namespace FunctionalTests.Web.Controllers
 {
@@ -14,7 +15,6 @@ namespace FunctionalTests.Web.Controllers
     {
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
-            builder.UseEnvironment("Testing");
             builder.ConfigureServices(services =>
             {
                 // Create a new service provider.
@@ -27,6 +27,12 @@ namespace FunctionalTests.Web.Controllers
                 services.AddDbContext<CatalogContext>(options =>
                 {
                     options.UseInMemoryDatabase("InMemoryDbForTesting");
+                    options.UseInternalServiceProvider(serviceProvider);
+                });
+
+                services.AddDbContext<AppIdentityDbContext>(options =>
+                {
+                    options.UseInMemoryDatabase("Identity");
                     options.UseInternalServiceProvider(serviceProvider);
                 });
 
