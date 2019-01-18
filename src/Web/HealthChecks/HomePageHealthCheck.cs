@@ -19,7 +19,9 @@ namespace Microsoft.eShopWeb.Web.HealthChecks
             HealthCheckContext context,
             CancellationToken cancellationToken = default(CancellationToken))
         {
-            string myUrl = _httpContextAccessor.HttpContext.Request.Host.ToString();
+            var request = _httpContextAccessor.HttpContext.Request;
+            string myUrl = request.Scheme + "://" + request.Host.ToString();
+
             var client = new HttpClient();
             var response = await client.GetAsync(myUrl);
             var pageContents = await response.Content.ReadAsStringAsync();
