@@ -1,13 +1,11 @@
-﻿using Microsoft.eShopWeb.Infrastructure.Identity;
-
-namespace BlazorAdmin.Models;
+﻿namespace BlazorAdmin.Models;
 
 public class CreateUserRequest
 {
-    public ApplicationUser User{  get; set; }
+    public User User{  get; set; }
 
     public CreateUserRequest()
     {
-        User = new ApplicationUser();
+        User = new();
     }
 }
